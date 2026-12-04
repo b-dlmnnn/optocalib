@@ -53,3 +53,4 @@ python3 benchmarks/validate_open_datasets.py
 Multi-frame temporal photon fusion, LIME illumination recovery, and `3×3` CCM spectral calibration (`1 mLux` simulated dark sensor recovery):
 
 ![OptoCalib Low-Light Benchmark](assets/low_light_benchmark.png)
+
