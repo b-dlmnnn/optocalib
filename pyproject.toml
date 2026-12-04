@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optocalib-lab"
+version = "0.8.0"
+description = "ArUco-locked perspective alignment with CIE Lab / CIEDE2000 calibration, 16-bit linear RAW, and optional Numba acceleration."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+    "opencv-contrib-python-headless",
+]
+
+[project.optional-dependencies]
+raw = ["rawpy"]
+fast = ["numba"]
+dev = ["pytest>=7.0", "rawpy", "numba"]
+
+[project.urls]
+Homepage = "https://github.com"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "benchmark: latency / performance checks (may be environment-sensitive)",
+]
+
+[tool.setuptools]
+packages = ["optocalib"]
+[tool.setuptools.package-data]
+optocalib = ["py.typed"]
+
+[project.entry-points."napari.manifest"]
+optocalib = "optocalib:napari.yaml"

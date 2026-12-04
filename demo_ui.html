@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptoCalib-Lab | Optical Calibration Workbench</title>
+  <style>
+    :root { --bg: #090d16; --panel: #0f1623; --card: #131c2e; --border: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; --red: #fb7185; --amber: #fbbf24; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); }
+    .meta { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+    .meta a { color: var(--accent); text-decoration: none; }
+    main { max-width: 1280px; width: 100%; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 340px 1fr; gap: 24px; flex: 1; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .sidebar, .stage-card, .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+    .sidebar { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .sec-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+    .sec-sub { font-size: 12px; color: #64748b; margin-top: 3px; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px; cursor: pointer; }
+    .slider-group { display: flex; flex-direction: column; gap: 14px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .file-box { border-top: 1px solid var(--border); padding-top: 16px; }
+    input[type="file"] { width: 100%; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .diag { margin-top: auto; background: #070a11; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .diag-row { display: flex; justify-content: space-between; }
+    .workspace { display: flex; flex-direction: column; gap: 20px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { padding: 14px 16px; }
+    .kpi-lbl { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 6px; }
+    .stage-card { padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; }
+    .stage-hdr { width: 100%; max-width: 720px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+    .stage { position: relative; width: 100%; max-width: 720px; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #05080f; cursor: ew-resize; }
+    .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none; }
+    #raw-layer { clip-path: inset(0 50% 0 0); }
+    #divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--accent); box-shadow: 0 0 12px var(--accent); z-index: 10; }
+    #divider::after { content: "◀ ▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--panel); border: 1px solid var(--accent); color: var(--accent); font-size: 10px; padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>OptoCalib-Lab</span>
+      <span class="badge mono">OPTICAL WORKBENCH</span>
+    </div>
+    <div class="meta mono">
+      <span id="hdr-backend">BACKEND: --</span>
+      <span>•</span>
+      <span id="hdr-res">RES: --</span>
+      <span>•</span>
+      <a href="https://github.com" target="_blank">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <div>
+        <div class="sec-title">Acquisition & Optical Drift</div>
+        <div class="sec-sub">Simulate clip-on tilt & ambient spectrum</div>
+      </div>
+      <label class="toggle-row mono">
+        <span>Inject Optical Drift</span>
+        <input id="sim-toggle" type="checkbox" checked />
+      </label>
+      <div id="sim-controls" class="slider-group">
+        <div>
+          <div class="slider-label mono"><span style="color:var(--muted)">Ambient Color Temp</span><span id="lbl-kelvin" style="color:var(--amber)">3100 K</span></div>
+          <input id="inp-kelvin" type="range" min="2700" max="7500" step="100" value="3100" />
+        </div>
+        <div>
+          <div class="slider-label mono"><span style="color:var(--muted)">Camera Tilt / Skew</span><span id="lbl-tilt" style="color:var(--accent)">14°</span></div>
+          <input id="inp-tilt" type="range" min="0" max="24" step="1" value="14" />
+        </div>
+        <label class="toggle-row mono">
+          <span>Specular Skin Glare</span>
+          <input id="inp-glare" type="checkbox" checked />
+        </label>
+      </div>
+      <div class="file-box">
+        <div class="sec-title">Upload Real Sensor Frame</div>
+        <input id="inp-file" type="file" accept="image/*" />
+      </div>
+      <div class="diag mono">
+        <div class="diag-row"><span style="color:var(--muted)">ArUco Lock:</span><span id="diag-aruco" style="color:var(--green)">--</span></div>
+        <div class="diag-row"><span style="color:var(--muted)">Color Space:</span><span>Linear RGB → CIE Lab</span></div>
+        <div class="diag-row"><span style="color:var(--muted)">Metric:</span><span>CIEDE2000 (ΔE00)</span></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="kpis mono">
+        <div class="kpi"><div class="kpi-lbl">RAW ERROR (ΔE00)</div><div id="kpi-before" class="kpi-val" style="color:var(--red)">--</div></div>
+        <div class="kpi"><div class="kpi-lbl">CALIBRATED (ΔE00)</div><div id="kpi-after" class="kpi-val" style="color:var(--green)">--</div></div>
+        <div class="kpi"><div class="kpi-lbl">ERROR REDUCTION</div><div id="kpi-red" class="kpi-val" style="color:var(--amber)">--%</div></div>
+        <div class="kpi"><div class="kpi-lbl">PIPELINE LATENCY</div><div id="kpi-lat" class="kpi-val" style="color:var(--accent)">-- ms</div></div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-hdr mono"><span>◀ UNCALIBRATED RAW CAPTURE</span><span style="color:var(--accent)">DRAG SLIDER TO INSPECT</span><span>OPTOCALIB RECTIFIED ▶</span></div>
+        <div id="stage" class="stage">
+          <img id="cal-layer" src="" alt="Calibrated" />
+          <img id="raw-layer" src="" alt="Raw" />
+          <div id="divider"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const kelvin = document.getElementById("inp-kelvin"), tilt = document.getElementById("inp-tilt"), glare = document.getElementById("inp-glare"), sim = document.getElementById("sim-toggle"), fileInp = document.getElementById("inp-file");
+    async function updatePipeline() {
+      document.getElementById("lbl-kelvin").textContent = `${kelvin.value} K`;
+      document.getElementById("lbl-tilt").textContent = `${tilt.value}°`;
+      document.getElementById("sim-controls").style.opacity = sim.checked ? "1" : "0.4";
+      const fd = new FormData();
+      fd.append("kelvin", kelvin.value); fd.append("tilt", tilt.value); fd.append("glare", glare.checked); fd.append("simulate", sim.checked);
+      if (fileInp.files[0]) fd.append("file", fileInp.files[0]);
+      const res = await fetch("/api/run", { method: "POST", body: fd });
+      const data = await res.json();
+      document.getElementById("raw-layer").src = data.raw_b64;
+      document.getElementById("cal-layer").src = data.cal_b64;
+      const t = data.telemetry;
+      document.getElementById("kpi-before").textContent = t.de_before.toFixed(2);
+      document.getElementById("kpi-after").textContent = t.de_after.toFixed(2);
+      document.getElementById("kpi-red").textContent = `${t.reduction_pct}%`;
+      document.getElementById("kpi-lat").textContent = `${t.latency_ms} ms`;
+      document.getElementById("hdr-backend").textContent = `BACKEND: ${t.backend}`;
+      document.getElementById("hdr-res").textContent = `RES: ${t.resolution}`;
+      const arucoEl = document.getElementById("diag-aruco");
+      arucoEl.textContent = t.aruco_locked ? "LOCKED (4/4)" : "FALLBACK";
+      arucoEl.style.color = t.aruco_locked ? "var(--green)" : "var(--amber)";
+    }
+    const stage = document.getElementById("stage"), rawLayer = document.getElementById("raw-layer"), divider = document.getElementById("divider");
+    let dragging = false;
+    const moveSlider = (x) => { const r = stage.getBoundingClientRect(); const p = Math.max(0, Math.min(100, ((x - r.left) / r.width) * 100)); rawLayer.style.clipPath = `inset(0 ${100 - p}% 0 0)`; divider.style.left = `${p}%`; };
+    stage.addEventListener("mousedown", () => dragging = true);
+    window.addEventListener("mouseup", () => dragging = false);
+    stage.addEventListener("mousemove", (e) => { if (dragging || e.buttons === 1) moveSlider(e.clientX); });
+    stage.addEventListener("click", (e) => moveSlider(e.clientX));
+    stage.addEventListener("touchmove", (e) => moveSlider(e.touches[0].clientX));
+    [kelvin, tilt, glare, sim, fileInp].forEach(el => el.addEventListener("change", updatePipeline));
+    kelvin.addEventListener("input", updatePipeline); tilt.addEventListener("input", updatePipeline);
+    updatePipeline();
+  </script>
+</body>
+</html>

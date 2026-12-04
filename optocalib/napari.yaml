@@ -1,0 +1,10 @@
+name: optocalib
+display_name: OptoCalib Radiometric & Low-Light Engine
+contributions:
+  commands:
+    - id: optocalib.calibrate_widget
+      python_name: optocalib.napari_plugin:optocalib_widget
+      title: OptoCalib Calibration & Glare Removal
+  widgets:
+    - command: optocalib.calibrate_widget
+      display_name: OptoCalib Calibration
