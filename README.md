@@ -1,10 +1,10 @@
 # OptoCalib-Lab
 
-![License](assets/s_lic.svg)
-![C++](assets/s_cpp.svg)
-![Python](assets/s_py.svg)
-![Version](assets/s_ver.svg)
-![napari](assets/s_nap.svg)
+[![License](https://shields.io)](LICENSE)
+[![C++](https://shields.io)]()
+[![Python](https://shields.io)]()
+[![Version](https://shields.io)]()
+[![napari](https://shields.io)]()
 
 **Deterministic, physics-based optical calibration, specular glare decomposition & radiometric recovery engine for C++17 and napari.**
 
