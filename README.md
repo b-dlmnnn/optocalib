@@ -1,6 +1,7 @@
 # OptoCalib-Lab
 
-![License](https://shields.io) ![C++17](https://shields.io) ![Python](https://shields.io) ![Version](https://shields.io) ![Napari](https://shields.io)
+![license](assets/badge_license.svg) ![C++](assets/badge_cpp.svg) ![python](assets/badge_python.svg) ![version](assets/badge_version.svg) ![napari](assets/badge_napari.svg)
+
 
 
 
