@@ -1,10 +1,12 @@
 # OptoCalib-Lab
 
 
+![OptoCalib Scientific Viewer Demo](assets/optocalib_demo.gif)
+
+
 Physics-Based Optical Calibration, Polarization Glare Decomposition, and Perceptual Colorimetry Engine (`v0.8.0`).
 
 
-<video src="https://github.com" controls autoplay loop muted width="100%"></video>
 
 
 
