@@ -3,6 +3,8 @@
 
 ![OptoCalib Scientific Viewer Demo](assets/optocalib_demo.gif)
 
+*Demo preview: Simulated low-light photon shot noise & temporal fusion pipeline rendered in Napari using reference microscopy data (`skimage.data.cells3d`, BSD-3-Clause).*
+
 
 Physics-Based Optical Calibration, Polarization Glare Decomposition, and Perceptual Colorimetry Engine (`v0.8.0`).
 
@@ -12,7 +14,7 @@ Physics-Based Optical Calibration, Polarization Glare Decomposition, and Percept
 
 
 
-### Independent Multi-Sensor Validation Benchmark
+### Simulated Multi-Condition Colorimetry Benchmark (24-Patch ColorChecker, Leave-One-Patch-Out)
 
 | Metric | Uncalibrated Raw | OptoCalib (3x3 CCM) | Improvement |
 | :--- | :---: | :---: | :---: |
