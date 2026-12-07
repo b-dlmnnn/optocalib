@@ -3,6 +3,7 @@
 ![License](https://shields.io) ![C++17](https://shields.io) ![Python](https://shields.io) ![Version](https://shields.io) ![Napari](https://shields.io)
 
 
+
 ![OptoCalib Scientific Viewer Demo](assets/optocalib_demo.gif)
 
 *Demo preview: Simulated low-light photon shot noise & temporal fusion pipeline rendered in Napari using reference microscopy data (`skimage.data.cells3d`, BSD-3-Clause).*
