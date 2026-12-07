@@ -1,6 +1,7 @@
 # OptoCalib-Lab
 
-![license](assets/badge_license.png) ![C++](assets/badge_cpp.png) ![python](assets/badge_python.png) ![version](assets/badge_version.png) ![napari](assets/badge_napari.png)
+<img src="assets/badge_license.png" alt="license" height="20"> <img src="assets/badge_cpp.png" alt="C++" height="20"> <img src="assets/badge_python.png" alt="python" height="20"> <img src="assets/badge_version.png" alt="version" height="20"> <img src="assets/badge_napari.png" alt="napari" height="20">
+
 
 
 
