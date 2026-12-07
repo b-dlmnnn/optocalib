@@ -1,5 +1,7 @@
 # OptoCalib-Lab
 
+![License](https://shields.io) ![C++17](https://shields.io) ![Python](https://shields.io) ![Version](https://shields.io) ![Napari](https://shields.io)
+
 
 ![OptoCalib Scientific Viewer Demo](assets/optocalib_demo.gif)
 
