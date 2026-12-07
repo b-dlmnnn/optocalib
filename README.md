@@ -3,13 +3,12 @@
 
 Physics-Based Optical Calibration, Polarization Glare Decomposition, and Perceptual Colorimetry Engine (`v0.8.0`).
 
-![OptoCalib Architecture](assets/arch_5modules_v9.png)
 
-*Picture: The end-to-end pipeline of the proposed polarization decomposition and colorimetric calibration engine.*
+<video src="https://github.com" controls autoplay loop muted width="100%"></video>
 
-![OptoCalib Multi-Scenario Results](assets/grid_rabbit_final.png)
 
-*Picture: Multi-illuminant and specular glare restoration results across 12 independent sensor drift conditions (Left: Uncalibrated Raw Input, Right: OptoCalib Restored Output).*
+
+
 
 ### Independent Multi-Sensor Validation Benchmark
 
@@ -52,5 +51,4 @@ python3 benchmarks/validate_open_datasets.py
 
 Multi-frame temporal photon fusion, LIME illumination recovery, and `3×3` CCM spectral calibration (`1 mLux` simulated dark sensor recovery):
 
-![OptoCalib Low-Light Benchmark](assets/low_light_benchmark.png)
 
