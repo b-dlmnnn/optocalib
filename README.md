@@ -1,6 +1,7 @@
 # OptoCalib-Lab
 
-![license](assets/s_lic.svg) ![C++](assets/s_cpp.svg) ![python](assets/s_py.svg) ![version](assets/s_ver.svg) ![napari](assets/s_nap.svg)
+<img src="assets/pro_lic.png" alt="license" height="20"> <img src="assets/pro_cpp.png" alt="C++" height="20"> <img src="assets/pro_py.png" alt="python" height="20"> <img src="assets/pro_ver.png" alt="version" height="20"> <img src="assets/pro_nap.png" alt="napari" height="20">
+
 
 
 
