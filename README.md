@@ -31,7 +31,7 @@ Decomposes specular glare, calibrates `CIEDE2000` color accuracy, and fuses mult
 ## Quick Start
 
 ```bash
-git clone https://github.com
+git clone https://github.com/b-dlmnnn/optocalib.git
 cd optocalib
 pip install -e .
 napari -w optocalib
