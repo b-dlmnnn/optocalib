@@ -4,3 +4,4 @@ dist/
 build/
 *.egg-info/
 test.png
+.DS_Store
