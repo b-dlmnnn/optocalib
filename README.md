@@ -1,6 +1,7 @@
 # OptoCalib-Lab
 
-<img src="assets/badge_license.png?v=2" alt="license" height="20"> <img src="assets/badge_cpp.png?v=2" alt="C++" height="20"> <img src="assets/badge_python.png?v=2" alt="python" height="20"> <img src="assets/badge_version.png?v=2" alt="version" height="20"> <img src="assets/badge_napari.png?v=2" alt="napari" height="20">
+<img src="assets/b_lic.png" alt="license" height="20"> <img src="assets/b_cpp.png" alt="C++" height="20"> <img src="assets/b_py.png" alt="python" height="20"> <img src="assets/b_ver.png" alt="version" height="20"> <img src="assets/b_nap.png" alt="napari" height="20">
+
 
 
 
