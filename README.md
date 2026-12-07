@@ -2,6 +2,10 @@
 
 <img src="assets/pro_lic.png" alt="license" height="20"> <img src="assets/pro_cpp.png" alt="C++" height="20"> <img src="assets/pro_py.png" alt="python" height="20"> <img src="assets/pro_ver.png" alt="version" height="20"> <img src="assets/pro_nap.png" alt="napari" height="20">
 
+Deterministic, physics-based optical calibration & radiometric recovery engine for C++17 and napari.
+
+Decomposes specular glare, calibrates CIEDE2000 color accuracy, and fuses multi-frame ultra-low-light sensor stacks in real time.
+
 
 
 
