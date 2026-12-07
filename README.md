@@ -43,13 +43,13 @@ python3 benchmarks/validate_open_datasets.py
 
 | Execution Target | Operation | Footprint / Output | Latency (1080p) | Throughput |
 | :--- | :--- | :--- | :--- | :--- |
-| **C++17 Edge Core (`edge_export`)** | WB + `3×3` CCM Pixel Kernel | **48 Bytes** static ROM (`35.7 KB` binary) | **0.85 ms** | **1,176 FPS** |
-| **Numba JIT AI Bridge (`ai_bridge`)** | Fused WB + `3×3` CCM + `HWC→NCHW` Norm | Contiguous `(1, 3, 1080, 1920)` `float32` | **< 2.5 ms** | **400+ FPS** |
-| **Low-Light Night Vision (`low_light`)** | Temporal Photon Fusion + LIME + Denoise | Calibrated `sRGB` / `16-bit` | **Real-Time** | **Edge Ready** |
+| **Portable C++17 Kernel (`edge_export`)** | WB + `3×3` CCM Pixel Kernel | **48 Bytes** static ROM (`35.7 KB` binary) | **0.85 ms** | **1,176 FPS** |
+| **NN Preprocessing Bridge (`ai_bridge`)** | Fused WB + `3×3` CCM + `HWC→NCHW` Norm | Contiguous `(1, 3, 1080, 1920)` `float32` | **< 2.5 ms** | **400+ FPS** |
+| **Multi-Frame Photon Fusion (`low_light`)** | Temporal Photon Fusion + LIME + Denoise | Calibrated `sRGB` / `16-bit` | **Real-Time** | **Edge Ready** |
 
 ---
 
-### Low-Light & Night-Vision Calibration (`optocalib.low_light`)
+### Multi-Frame Low-Light Photon Fusion (`optocalib.low_light`)
 
 Multi-frame temporal photon fusion, LIME illumination recovery, and `3×3` CCM spectral calibration (`1 mLux` simulated dark sensor recovery):
 
