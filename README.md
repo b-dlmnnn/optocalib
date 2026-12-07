@@ -1,6 +1,7 @@
 # OptoCalib-Lab
 
-![license](assets/badge_license.svg) ![C++](assets/badge_cpp.svg) ![python](assets/badge_python.svg) ![version](assets/badge_version.svg) ![napari](assets/badge_napari.svg)
+![license](assets/badge_license.png) ![C++](assets/badge_cpp.png) ![python](assets/badge_python.png) ![version](assets/badge_version.png) ![napari](assets/badge_napari.png)
+
 
 
 
