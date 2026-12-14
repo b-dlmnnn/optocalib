@@ -89,3 +89,57 @@ def restore_low_light(
 def temporal_photon_fusion(frames: list[np.ndarray], **kwargs) -> np.ndarray:
     stack = np.mean([np.asarray(f, dtype=np.float32) for f in frames], axis=0)
     return restore_low_light(stack, **kwargs)
+
+
+def recover_photon_starved_color(
+    linear_raw: "np.ndarray",
+    read_noise_sigma: float = 0.0025,
+    gain: float = 1.0,
+    exposure_boost: float = 8.0,
+    chroma_preserve: float = 0.85,
+) -> "np.ndarray":
+    """DeepNight-inspired physics-based ultra-low-light recovery on 16-bit/float linear RAW.
+
+    Applies generalized Anscombe variance stabilization for Poisson-Gaussian shot/read noise
+    suppression followed by chromaticity-preserving luminance recovery to prevent color washout
+    and magenta/green shadows in photon-starved (<1 mLux) scenes.
+    """
+    import numpy as np
+
+    img = np.asarray(linear_raw, dtype=np.float32)
+    if img.ndim != 3 or img.shape[2] != 3:
+        raise ValueError("Expected HxWx3 linear RGB/RAW image")
+
+    img = np.clip(img, 0.0, None)
+    # 1. Generalized Anscombe transform: stabilizes Poisson shot + Gaussian read noise
+    g = max(1e-6, float(gain))
+    sig2 = float(read_noise_sigma) ** 2
+    anscombe = 2.0 * np.sqrt(np.maximum(0.0, (img / g) + 0.375 + (sig2 / (g * g))))
+
+    # 2. Edge-aware spatial noise suppression in variance-stabilized domain
+    # Fast 3x3 bilateral-like Gaussian spatial smoothing weighted by local variance
+    padded = np.pad(anscombe, ((1, 1), (1, 1), (0, 0)), mode="reflect")
+    acc = np.zeros_like(anscombe)
+    w_sum = np.zeros_like(anscombe)
+    inv_2h2 = 1.0 / (2.0 * 1.15 * 1.15)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            patch = padded[1 + dy : 1 + dy + img.shape[0], 1 + dx : 1 + dx + img.shape[1]]
+            diff2 = (patch - anscombe) ** 2
+            w = np.exp(-diff2 * inv_2h2) * (0.25 if (dx == 0 and dy == 0) else 0.09375)
+            acc += w * patch
+            w_sum += w
+    denoised_ansc = acc / np.maximum(w_sum, 1e-6)
+
+    # 3. Exact algebraic inverse Anscombe transform back to linear radiance
+    radiance = g * np.maximum(0.0, 0.25 * (denoised_ansc ** 2) - 0.375 - (sig2 / (g * g)))
+
+    # 4. Chromaticity-preserving low-light luminance boost (prevents desaturation in dark scenes)
+    lum = 0.2126 * radiance[..., 0] + 0.7152 * radiance[..., 1] + 0.0722 * radiance[..., 2]
+    lum_safe = np.maximum(lum[..., None], 1e-6)
+    chroma = radiance / lum_safe
+
+    boosted_lum = (lum * float(exposure_boost)) / (1.0 + 0.65 * lum * float(exposure_boost))
+    recovered = chroma * boosted_lum[..., None]
+    out = chroma_preserve * recovered + (1.0 - chroma_preserve) * np.clip(radiance * exposure_boost, 0.0, 1.0)
+    return np.clip(out, 0.0, 1.0)

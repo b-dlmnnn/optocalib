@@ -10,7 +10,7 @@ from .accelerate import (
     benchmark_post_detect_uint8,
 )
 
-__version__ = "0.7.0"
+__version__ = "0.9.0"
 __all__ = [
     "calibrate_image",
     "calibrate_raw",
@@ -51,3 +51,5 @@ from .profiles import SensorProfile, DriftRecord
 from .polarization import decompose_polarization, PolarizationResult
 from .spectral_fidelity import audit_spectral_fidelity, ciede2000_batch, BandFidelityReport
 from .pipeline import apply_color_only
+
+from .low_light import recover_photon_starved_color
