@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optocalib-lab"
-version = "0.9.2"
+version = "0.9.3"
 description = "ArUco-locked perspective alignment with CIE Lab / CIEDE2000 calibration, 16-bit linear RAW, and optional Numba acceleration."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -32,6 +32,3 @@ markers = [
 packages = ["optocalib"]
 [tool.setuptools.package-data]
 optocalib = ["py.typed"]
-
-[project.entry-points."napari.manifest"]
-optocalib = "optocalib:napari.yaml"

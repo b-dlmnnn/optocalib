@@ -10,7 +10,7 @@ from .accelerate import (
     benchmark_post_detect_uint8,
 )
 
-__version__ = "0.9.2"
+__version__ = "0.9.3"
 __all__ = [
     "calibrate_image",
     "calibrate_raw",
