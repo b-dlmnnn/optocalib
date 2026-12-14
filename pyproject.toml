@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optocalib-lab"
-version = "0.9.1"
+version = "0.9.2"
 description = "ArUco-locked perspective alignment with CIE Lab / CIEDE2000 calibration, 16-bit linear RAW, and optional Numba acceleration."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -19,7 +19,7 @@ fast = ["numba"]
 dev = ["pytest>=7.0", "rawpy", "numba"]
 
 [project.urls]
-Homepage = "https://github.com"
+Homepage = "https://github.com/b-dlmnnn/optocalib"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
