@@ -4,31 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optocalib-lab"
-version = "0.9.10"
-description = "ArUco-locked perspective alignment with CIE Lab / CIEDE2000 calibration, 16-bit linear RAW, and optional Numba acceleration."
+version = "0.9.12"
+description = "Physics-based optical sensor calibration, low-light radiometric recovery, CIEDE2000 colorimetry, and Fresnel-FFT material fingerprinting."
 readme = "README.md"
-requires-python = ">=3.8"
-dependencies = [
-    "numpy",
-    "opencv-contrib-python-headless",
-]
-
-[project.optional-dependencies]
-raw = ["rawpy"]
-fast = ["numba"]
-dev = ["pytest>=7.0", "rawpy", "numba"]
-
-[project.urls]
-Homepage = "https://github.com/b-dlmnnn/optocalib"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["."]
-markers = [
-    "benchmark: latency / performance checks (may be environment-sensitive)",
-]
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "Bedriye Dilmen"}]
+dependencies = ["numpy>=1.23"]
 
 [tool.setuptools]
 packages = ["optocalib"]
-[tool.setuptools.package-data]
-optocalib = ["py.typed"]

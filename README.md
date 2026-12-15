@@ -60,7 +60,6 @@ restored = recover_photon_starved_color(
 
 ---
 
-## Dataset Attribution & License
+## License
 
-* **Night Driving Visualization:** Demo frames use the [nuScenes v1.0-mini](https://nuscenes.org) dataset by Motional (CC BY-NC-SA 4.0), degraded with synthetic Poisson-Gaussian sensor noise to benchmark low-light recovery.
 * **Code License:** Distributed under the Apache-2.0 License. See `LICENSE` for details.
