@@ -53,3 +53,11 @@ from .spectral_fidelity import audit_spectral_fidelity, ciede2000_batch, BandFid
 from .pipeline import apply_color_only
 
 from .low_light import recover_photon_starved_color
+
+from optocalib.material import (
+    AudioVisualMaterialResult,
+    MaterialSignature,
+    analyze_acoustic_tap,
+    estimate_material_signature,
+    fuse_audiovisual_material,
+)
