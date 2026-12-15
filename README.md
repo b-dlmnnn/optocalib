@@ -1,6 +1,6 @@
 # OptoCalib-Lab
 
-[![PyPI](https://img.shields.io/badge/PyPI-optocalib--lab-blue)](https://pypi.org/project/optocalib-lab/) ![license](https://img.shields.io/badge/license-Apache--2.0-blue) ![C++](https://img.shields.io/badge/C%2B%2B-C%2B%2B17-00599C) ![python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11-3776AB) ![version](https://img.shields.io/badge/version-v0.9.3-2ea44f)
+[![PyPI](https://img.shields.io/badge/PyPI-optocalib--lab-blue)](https://pypi.org/project/optocalib-lab/) ![license](https://img.shields.io/badge/license-Apache--2.0-blue) ![C++](https://img.shields.io/badge/C%2B%2B-C%2B%2B17-00599C) ![python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11-3776AB) ![version](https://img.shields.io/badge/version-v0.9.4-2ea44f)
 
 **Physics-Based Optical Calibration, Photon-Starved Low-Light Recovery & Radiometric Colorimetry Library** for Python and C++17.
 
