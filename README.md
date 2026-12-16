@@ -1,5 +1,8 @@
 # OptoCalib-Lab
 
+![Version](https://https://githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_ver.svg) ![Python](https://https://githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_py.svg) ![C++17](https://https://githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_cpp.svg) ![License](https://https://githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_lic.svg)
+
+
 
 **Physics-Based Optical Calibration, Photon-Starved Low-Light Recovery & Radiometric Colorimetry Library** for Python and C++17.
 
