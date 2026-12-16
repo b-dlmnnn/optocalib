@@ -4,6 +4,8 @@
 
 
 
+
+
 **Physics-Based Optical Calibration, Photon-Starved Low-Light Recovery & Radiometric Colorimetry Library** for Python and C++17.
 
 > **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models on real driving frames rather than certified automotive ISP hardware.
