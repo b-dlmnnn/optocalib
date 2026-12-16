@@ -1,13 +1,11 @@
 # OptoCalib-Lab
 
-![license](https://shields.io) ![C++](https://shields.io) ![python](https://shields.io) ![version](https://shields.io)
 
 **Physics-Based Optical Calibration, Photon-Starved Low-Light Recovery & Radiometric Colorimetry Library** for Python and C++17.
 
 > **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models on real driving frames rather than certified automotive ISP hardware.
 
 
-*Split-screen evaluation on a **nuScenes night driving sequence**: Simulated photon-starved RAW sensor input (`<1 mLux`, left) vs. deterministic Anscombe variance-stabilized and chromaticity-preserving restoration (`recover_photon_starved_color`, right).*
 
 ---
 
@@ -47,10 +45,8 @@ pip install -e .
 
 ```python
 import numpy as np
-from optocalib import recover_photon_starved_color
 
 # linear_raw: HxWx3 float32 linear sensor array in [0, 1]
-restored = recover_photon_starved_color(
     linear_raw,
     read_noise_sigma=0.0020,
     exposure_boost=12.0,
