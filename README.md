@@ -1,6 +1,8 @@
 # OptoCalib-Lab
 
-![Version](https://https://githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_ver.svg) ![Python](https://https://githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_py.svg) ![C++17](https://https://githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_cpp.svg) ![License](https://https://githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_lic.svg)
+![Version](https://raw.githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_ver.svg) ![Python](https://raw.githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_py.svg) ![C++17](https://raw.githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_cpp.svg) ![License](https://raw.githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_lic.svg)
+
+
 
 
 

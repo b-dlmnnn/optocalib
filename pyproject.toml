@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optocalib-lab"
-version = "0.9.15"
+version = "0.9.16"
 description = "Physics-based optical sensor calibration, low-light radiometric recovery, CIEDE2000 colorimetry, and Fresnel-FFT material fingerprinting."
 readme = "README.md"
 requires-python = ">=3.9"
