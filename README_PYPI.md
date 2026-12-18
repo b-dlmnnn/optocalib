@@ -1,0 +1,71 @@
+# OptoCalib-Lab
+
+
+
+
+
+
+
+
+**Physics-Based Optical Calibration, Photon-Starved Low-Light Recovery & Radiometric Colorimetry Library** for Python and C++17.
+
+
+> **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models applied to Public Domain imagery (NASA Archive via `scikit-image`) rather than certified raw automotive ISP hardware. Benchmarks apply an inverse-sRGB linearization approximation (IEC 61966-2-1 / Brooks et al., CVPR 2019) prior to Poisson-Gaussian noise injection.
+
+*Figure 1: Side-by-side radiometric recovery benchmark (`864×486`, synthetic Poisson-Gaussian noise, `sigma = 0.0020`, `12x` gain, `seed = 0`). All panels share an identical Linear -> sRGB display transform.*
+
+---
+
+## Measured Validation Benchmarks
+
+Evaluated on **Apple Silicon (Python / NumPy + Numba)** across an **`864 × 486`** linear radiance frame degraded with simulated Poisson shot noise and Gaussian read noise (`sigma = 0.0020`, `12x` radiometric gain; reproducible via `python examples/make_demo_figure.py`):
+
+| Method | Signal Fidelity (PSNR) | Color Error (Mean CIEDE2000 `ΔE00`) | Median Latency (CPU) | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Naive Gain (`12x` Linear)** | `20.88 dB` | `13.77` | `< 1 ms` | Amplifies shot & read noise unchecked |
+| **Anscombe + NLM (Offline Baseline)** | `26.30 dB` | `5.18` | `~180 ms` | Heavy spatial patch search; non-embedded |
+| **OptoCalib Restored (`low_light.py`)** | **`23.84 dB`** (`+2.96 dB` vs. Naive) | **`7.71`** (`-6.06` vs. Naive) | **`51.0 ms`** | Physics-based VST + chroma preservation; C++17 exportable |
+
+---
+
+
+> **Full Multi-Image Validation & Ablation Audit:** See [`EVIDENCE.md`](EVIDENCE.md) for 100-image 95% confidence interval curves across `4x / 12x / 32x` gain regimes, dark-vs-bright `ΔE00` error decomposition, and `N=50` latency percentiles.
+
+## Core Capabilities
+
+* **Photon-Starved Low-Light Recovery (`low_light.py`):** Applies generalized Anscombe variance stabilization to separate Poisson shot noise and Gaussian read noise in linear RAW space, followed by chromaticity-preserving luminance recovery to prevent color washout in dark scenes.
+* **Deterministic Colorimetry (`colorimetry.py`):** Maps linear sensor measurements to calibrated `CIE Lab / XYZ / sRGB (D65)` spaces using `3×3` Color Correction Matrices (CCM) audited via perceptual `CIEDE2000` (`ΔE00`) metrics.
+* **Specular Glare & Polarization Decomposition (`polarization.py`, `scientific.py`):** Separates saturated surface reflections from underlying diffuse features and normalizes multi-illuminant drift.
+* **C++17 Edge Kernel Export (`accelerate.py`, `edge_export.py`):** Exports calibrated radiometric parameters and optical kernels into standalone C++17 headers for low-latency embedded deployment.
+- **Experimental Surface Wetness & Acoustic Resonance (`optocalib/experimental/material.py` — Unvalidated):** Exploratory Fresnel specular ratio and FFT acoustic tap fusion prototype kept separate from validated core calibration.
+
+---
+
+## Quick Start
+
+```bash
+# Install from PyPI
+pip install optocalib-lab
+
+# Or install from source
+git clone https://github.com/b-dlmnnn/optocalib.git
+cd optocalib
+pip install -e .
+```
+
+```python
+import numpy as np
+
+# linear_raw: HxWx3 float32 linear sensor array in [0, 1]
+    linear_raw,
+    read_noise_sigma=0.0020,
+    exposure_boost=12.0,
+    chroma_preserve=0.95,
+)
+```
+
+---
+
+## License
+
+* **Code License:** Distributed under the Apache-2.0 License. See `LICENSE` for details.
