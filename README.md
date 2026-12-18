@@ -9,21 +9,23 @@
 
 **Physics-Based Optical Calibration, Photon-Starved Low-Light Recovery & Radiometric Colorimetry Library** for Python and C++17.
 
-> **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models on real driving frames rather than certified automotive ISP hardware. Benchmarks apply an inverse-ISP sRGB-to-linear approximation (Brooks et al., CVPR 2019) prior to Poisson-Gaussian noise injection.
 
+> **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models applied to Public Domain imagery (NASA Archive via `scikit-image`) rather than certified raw automotive ISP hardware. Benchmarks apply an inverse-sRGB linearization approximation (IEC 61966-2-1 / Brooks et al., CVPR 2019) prior to Poisson-Gaussian noise injection.
 
+![OptoCalib Low-Light Radiometric Recovery Benchmark](assets/demo_pipeline.png)
+*Figure 1: Side-by-side radiometric recovery benchmark (`864×486`, synthetic Poisson-Gaussian noise, `sigma = 0.0020`, `12x` gain, `seed = 0`). All panels share an identical Linear -> sRGB display transform.*
 
 ---
 
 ## Measured Validation Benchmarks
 
-Evaluated on **Apple Silicon (Python / NumPy)** across an **864 × 486** linear radiance frame degraded with simulated Poisson shot noise and Gaussian read noise (`sigma = 0.0020`, `12.0x` radiometric gain):
+Evaluated on **Apple Silicon (Python / NumPy + Numba)** across an **`864 × 486`** linear radiance frame degraded with simulated Poisson shot noise and Gaussian read noise (`sigma = 0.0020`, `12x` radiometric gain; reproducible via `python examples/make_demo_figure.py`):
 
-| Evaluation Metric | Photon-Starved Input | OptoCalib Restored | Net Improvement | Notes |
-| :--- | :---: | :---: | :---: | :--- |
-| **Signal Fidelity (PSNR vs. Reference)** | **18.53 dB** | **21.67 dB** | **+3.15 dB** | Linear radiance reconstruction |
-| **Perceptual Color Error (Mean CIEDE2000 `ΔE00`)** | **10.82** | **10.04** | **-0.78 ΔE00** | Lower is closer to reference color |
-| **Single-Frame Execution Latency (CPU)** | — | **67.5 ms** | **~15 FPS** | Pure vectorized NumPy (`864×486`) |
+| Method | Signal Fidelity (PSNR) | Color Error (Mean CIEDE2000 `ΔE00`) | Median Latency (CPU) | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Naive Gain (`12x` Linear)** | `20.88 dB` | `13.77` | `< 1 ms` | Amplifies shot & read noise unchecked |
+| **Anscombe + NLM (Offline Baseline)** | `26.30 dB` | `5.18` | `~180 ms` | Heavy spatial patch search; non-embedded |
+| **OptoCalib Restored (`low_light.py`)** | **`23.84 dB`** (`+2.96 dB` vs. Naive) | **`7.71`** (`-6.06` vs. Naive) | **`51.0 ms`** | Physics-based VST + chroma preservation; C++17 exportable |
 
 ---
 

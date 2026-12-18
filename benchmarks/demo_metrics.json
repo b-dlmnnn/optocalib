@@ -1,0 +1,20 @@
+{
+  "source_image": "NASA Public Domain Archive (rocket, scikit-image)",
+  "resolution": "864x486",
+  "noise_sigma": 0.002,
+  "radiometric_gain": 12.0,
+  "seed": 0,
+  "naive_gain": {
+    "psnr_db": 20.88,
+    "mean_delta_e00": 13.77
+  },
+  "anscombe_nlm_baseline": {
+    "psnr_db": 26.3,
+    "mean_delta_e00": 5.18
+  },
+  "optocalib_restored": {
+    "psnr_db": 23.84,
+    "mean_delta_e00": 7.71,
+    "latency_ms": 51.0
+  }
+}
