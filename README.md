@@ -1,6 +1,5 @@
 # OptoCalib-Lab
 
-![Version](https://raw.githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_ver.svg) ![Python](https://raw.githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_py.svg) ![C++17](https://raw.githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_cpp.svg) ![License](https://raw.githubusercontent.com/b-dlmnnn/optocalib/main/assets/s_lic.svg)
 
 
 
@@ -10,7 +9,7 @@
 
 **Physics-Based Optical Calibration, Photon-Starved Low-Light Recovery & Radiometric Colorimetry Library** for Python and C++17.
 
-> **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models on real driving frames rather than certified automotive ISP hardware.
+> **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models on real driving frames rather than certified automotive ISP hardware. Benchmarks apply an inverse-ISP sRGB-to-linear approximation (Brooks et al., CVPR 2019) prior to Poisson-Gaussian noise injection.
 
 
 
@@ -34,7 +33,7 @@ Evaluated on **Apple Silicon (Python / NumPy)** across an **864 × 486** linear 
 * **Deterministic Colorimetry (`colorimetry.py`):** Maps linear sensor measurements to calibrated `CIE Lab / XYZ / sRGB (D65)` spaces using `3×3` Color Correction Matrices (CCM) audited via perceptual `CIEDE2000` (`ΔE00`) metrics.
 * **Specular Glare & Polarization Decomposition (`polarization.py`, `scientific.py`):** Separates saturated surface reflections from underlying diffuse features and normalizes multi-illuminant drift.
 * **C++17 Edge Kernel Export (`accelerate.py`, `edge_export.py`):** Exports calibrated radiometric parameters and optical kernels into standalone C++17 headers for low-latency embedded deployment.
-- **Optical Surface Wetness & Audio-Visual Material Fingerprinting (`material.py`):** Separates dielectric and metallic specular reflections in linear RGB space using Fresnel reflectance ratios and Angstrom wet-surface darkening, optionally fused with FFT acoustic tap resonance.
+- **Experimental Surface Wetness & Acoustic Resonance (`optocalib/experimental/material.py` — Unvalidated):** Exploratory Fresnel specular ratio and FFT acoustic tap fusion prototype kept separate from validated core calibration.
 
 ---
 
