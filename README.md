@@ -27,6 +27,7 @@ Evaluated on **Apple Silicon (Python / NumPy + Numba)** across an **`864 × 486`
 | **Naive Gain (`40x` Linear)** | `15.72 dB` | `21.84` | `< 1 ms` | Amplifies shot & read noise unchecked |
 | **OptoCalib Single-Frame (`low_light.py`)** | **`22.61 dB`** (`+6.89 dB`) | **`9.04`** (`-12.80`) | **`85.4 ms`** | Single-shot VST + LAB chroma cleanup; C++17 exportable |
 | **OptoCalib 8-Frame Burst (`burst_low_light_fusion`)** | **`24.16 dB`** (`+8.44 dB`) | **`6.15`** (`-15.69`) | `~119.6 ms` | Sub-pixel phase-aligned photon fusion for UAV/night vision |
+| **OptoCalib 8-Frame Burst (`burst_low_light_fusion`)** | **`24.16 dB`** (`+8.44 dB`) | **`6.15`** (`-15.69`) | `~119.6 ms` | Sub-pixel phase-aligned photon fusion for UAV/night vision |
 
 ---
 
