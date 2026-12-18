@@ -12,7 +12,7 @@
 
 > **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models applied to Public Domain imagery (NASA Archive via `scikit-image`) rather than certified raw automotive ISP hardware. Benchmarks apply an inverse-sRGB linearization approximation (IEC 61966-2-1 / Brooks et al., CVPR 2019) prior to Poisson-Gaussian noise injection.
 
-![OptoCalib Low-Light Radiometric Recovery Benchmark](assets/demo_pipeline.png)
+![OptoCalib Low-Light Radiometric Recovery Benchmark](https://githubusercontent.com)
 *Figure 1: Side-by-side radiometric recovery benchmark (`864×486`, synthetic Poisson-Gaussian noise, `sigma = 0.0020`, `12x` gain, `seed = 0`). All panels share an identical Linear -> sRGB display transform.*
 
 ---
