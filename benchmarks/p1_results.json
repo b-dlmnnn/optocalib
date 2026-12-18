@@ -1,0 +1,143 @@
+{
+  "num_images": 100,
+  "crop_resolution": "256x256",
+  "noise_sigma": 0.002,
+  "hardware": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "python_version": "3.14.6"
+  },
+  "gains": {
+    "4x": {
+      "naive_gain": {
+        "psnr_mean": 28.18,
+        "psnr_ci95": 0.27,
+        "de00_mean": 6.4,
+        "de00_ci95": 0.37,
+        "de00_dark_regions": 7.09,
+        "de00_bright_regions": 4.99
+      },
+      "gray_world": {
+        "psnr_mean": 21.2,
+        "psnr_ci95": 1.0,
+        "de00_mean": 15.63,
+        "de00_ci95": 1.36,
+        "de00_dark_regions": 13.89,
+        "de00_bright_regions": 16.15
+      },
+      "anscombe_nlm": {
+        "psnr_mean": 25.07,
+        "psnr_ci95": 0.65,
+        "de00_mean": 4.93,
+        "de00_ci95": 0.31,
+        "de00_dark_regions": 5.93,
+        "de00_bright_regions": 7.33
+      },
+      "optocalib_no_chroma": {
+        "psnr_mean": 16.8,
+        "psnr_ci95": 0.43,
+        "de00_mean": 12.38,
+        "de00_ci95": 0.35,
+        "de00_dark_regions": 12.6,
+        "de00_bright_regions": 13.62
+      },
+      "optocalib_full": {
+        "psnr_mean": 19.86,
+        "psnr_ci95": 0.24,
+        "de00_mean": 9.09,
+        "de00_ci95": 0.23,
+        "de00_dark_regions": 10.81,
+        "de00_bright_regions": 8.02
+      }
+    },
+    "12x": {
+      "naive_gain": {
+        "psnr_mean": 22.31,
+        "psnr_ci95": 0.24,
+        "de00_mean": 11.16,
+        "de00_ci95": 0.48,
+        "de00_dark_regions": 12.58,
+        "de00_bright_regions": 8.88
+      },
+      "gray_world": {
+        "psnr_mean": 18.55,
+        "psnr_ci95": 0.72,
+        "de00_mean": 19.45,
+        "de00_ci95": 1.34,
+        "de00_dark_regions": 19.06,
+        "de00_bright_regions": 18.43
+      },
+      "anscombe_nlm": {
+        "psnr_mean": 24.67,
+        "psnr_ci95": 0.69,
+        "de00_mean": 5.24,
+        "de00_ci95": 0.31,
+        "de00_dark_regions": 6.31,
+        "de00_bright_regions": 7.41
+      },
+      "optocalib_no_chroma": {
+        "psnr_mean": 21.35,
+        "psnr_ci95": 0.41,
+        "de00_mean": 8.85,
+        "de00_ci95": 0.14,
+        "de00_dark_regions": 7.7,
+        "de00_bright_regions": 10.49
+      },
+      "optocalib_full": {
+        "psnr_mean": 19.71,
+        "psnr_ci95": 0.56,
+        "de00_mean": 10.23,
+        "de00_ci95": 0.31,
+        "de00_dark_regions": 8.04,
+        "de00_bright_regions": 13.06
+      }
+    },
+    "32x": {
+      "naive_gain": {
+        "psnr_mean": 17.27,
+        "psnr_ci95": 0.17,
+        "de00_mean": 17.43,
+        "de00_ci95": 0.51,
+        "de00_dark_regions": 19.34,
+        "de00_bright_regions": 14.82
+      },
+      "gray_world": {
+        "psnr_mean": 15.27,
+        "psnr_ci95": 0.48,
+        "de00_mean": 24.31,
+        "de00_ci95": 1.25,
+        "de00_dark_regions": 24.99,
+        "de00_bright_regions": 22.32
+      },
+      "anscombe_nlm": {
+        "psnr_mean": 22.98,
+        "psnr_ci95": 0.77,
+        "de00_mean": 6.51,
+        "de00_ci95": 0.39,
+        "de00_dark_regions": 8.02,
+        "de00_bright_regions": 7.7
+      },
+      "optocalib_no_chroma": {
+        "psnr_mean": 13.79,
+        "psnr_ci95": 0.74,
+        "de00_mean": 20.37,
+        "de00_ci95": 1.1,
+        "de00_dark_regions": 15.1,
+        "de00_bright_regions": 27.87
+      },
+      "optocalib_full": {
+        "psnr_mean": 13.58,
+        "psnr_ci95": 0.75,
+        "de00_mean": 20.82,
+        "de00_ci95": 1.16,
+        "de00_dark_regions": 15.2,
+        "de00_bright_regions": 28.73
+      }
+    }
+  },
+  "latency_864x486_n50": {
+    "median_ms": 44.71,
+    "p95_ms": 50.13,
+    "min_ms": 36.84
+  }
+}
