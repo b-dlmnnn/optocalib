@@ -92,54 +92,108 @@ def temporal_photon_fusion(frames: list[np.ndarray], **kwargs) -> np.ndarray:
 
 
 def recover_photon_starved_color(
-    linear_raw: "np.ndarray",
-    read_noise_sigma: float = 0.0025,
-    gain: float = 1.0,
-    exposure_boost: float = 8.0,
-    chroma_preserve: float = 0.85,
-) -> "np.ndarray":
-    """DeepNight-inspired physics-based ultra-low-light recovery on 16-bit/float linear RAW.
-
-    Applies generalized Anscombe variance stabilization for Poisson-Gaussian shot/read noise
-    suppression followed by chromaticity-preserving luminance recovery to prevent color washout
-    and magenta/green shadows in photon-starved (<1 mLux) scenes.
-    """
-    import numpy as np
-
-    img = np.asarray(linear_raw, dtype=np.float32)
-    if img.ndim != 3 or img.shape[2] != 3:
-        raise ValueError("Expected HxWx3 linear RGB/RAW image")
-
-    img = np.clip(img, 0.0, None)
-    # 1. Generalized Anscombe transform: stabilizes Poisson shot + Gaussian read noise
-    g = max(1e-6, float(gain))
+    img: np.ndarray,
+    gain: float = 12.0,
+    read_noise_sigma: float = 0.0020,
+    chroma_preserve: float = 0.95,
+    exposure_boost: float = 1.0,
+) -> np.ndarray:
+    """Physics-based photon-starved low-light restoration with edge-preserving LAB chroma cleanup."""
+    arr = np.asarray(img, dtype=np.float32)
+    if arr.ndim != 3 or arr.shape[2] != 3:
+        raise ValueError("Input image must have shape (H, W, 3)")
+    g = max(float(gain), 1e-6)
     sig2 = float(read_noise_sigma) ** 2
-    anscombe = 2.0 * np.sqrt(np.maximum(0.0, (img / g) + 0.375 + (sig2 / (g * g))))
 
-    # 2. Edge-aware spatial noise suppression in variance-stabilized domain
-    # Fast 3x3 bilateral-like Gaussian spatial smoothing weighted by local variance
-    padded = np.pad(anscombe, ((1, 1), (1, 1), (0, 0)), mode="reflect")
+    # 1. Generalized Anscombe Variance-Stabilizing Transform (VST)
+    scaled = np.maximum(arr * g, 0.0)
+    anscombe = 2.0 * np.sqrt(np.maximum(scaled + 0.375 + (sig2 / (g * g)), 0.0))
+
+    # 2. Fast edge-preserving 3x3 luminance-guided VST filter (prevents blurring fine structures)
+    pad1 = np.pad(anscombe, ((1, 1), (1, 1), (0, 0)), mode="reflect")
     acc = np.zeros_like(anscombe)
     w_sum = np.zeros_like(anscombe)
-    inv_2h2 = 1.0 / (2.0 * 1.15 * 1.15)
+    inv_2h2 = 1.0 / (2.0 * 0.95 * 0.95)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
-            patch = padded[1 + dy : 1 + dy + img.shape[0], 1 + dx : 1 + dx + img.shape[1]]
-            diff2 = (patch - anscombe) ** 2
-            w = np.exp(-diff2 * inv_2h2) * (0.25 if (dx == 0 and dy == 0) else 0.09375)
+            patch = pad1[1 + dy : 1 + dy + arr.shape[0], 1 + dx : 1 + dx + arr.shape[1]]
+            diff2 = np.mean((patch - anscombe) ** 2, axis=-1, keepdims=True)
+            sw = 0.35 if (dx == 0 and dy == 0) else 0.08125
+            w = np.exp(-diff2 * inv_2h2) * sw
             acc += w * patch
             w_sum += w
     denoised_ansc = acc / np.maximum(w_sum, 1e-6)
 
     # 3. Exact algebraic inverse Anscombe transform back to linear radiance
-    radiance = g * np.maximum(0.0, 0.25 * (denoised_ansc ** 2) - 0.375 - (sig2 / (g * g)))
+    radiance = np.clip(0.25 * (denoised_ansc ** 2) - 0.375 - (sig2 / (g * g)), 0.0, 1.0)
 
-    # 4. Chromaticity-preserving low-light luminance boost (prevents desaturation in dark scenes)
-    lum = 0.2126 * radiance[..., 0] + 0.7152 * radiance[..., 1] + 0.0722 * radiance[..., 2]
-    lum_safe = np.maximum(lum[..., None], 1e-6)
-    chroma = radiance / lum_safe
+    # 4. Perceptual CIE LAB chrominance bilateral denoising + micro-detail preservation
+    srgb = np.where(radiance <= 0.0031308, 12.92 * radiance, 1.055 * np.power(np.maximum(radiance, 0.0), 1.0 / 2.4) - 0.055)
+    srgb_u8 = np.clip(srgb * 255.0, 0, 255).astype(np.uint8)
+    lab = cv2.cvtColor(srgb_u8, cv2.COLOR_RGB2LAB)
+    l_ch, a_ch, b_ch = cv2.split(lab)
 
-    boosted_lum = (lum * float(exposure_boost)) / (1.0 + 0.65 * lum * float(exposure_boost))
-    recovered = chroma * boosted_lum[..., None]
-    out = chroma_preserve * recovered + (1.0 - chroma_preserve) * np.clip(radiance * exposure_boost, 0.0, 1.0)
-    return np.clip(out, 0.0, 1.0)
+    # Clean chromatic speckle without touching luminance edges
+    a_clean = cv2.bilateralFilter(a_ch, d=7, sigmaColor=25, sigmaSpace=7)
+    b_clean = cv2.bilateralFilter(b_ch, d=7, sigmaColor=25, sigmaSpace=7)
+    if chroma_preserve < 1.0:
+        alpha = float(np.clip(chroma_preserve, 0.0, 1.0))
+        a_clean = cv2.addWeighted(a_clean, alpha, a_ch, 1.0 - alpha, 0)
+        b_clean = cv2.addWeighted(b_clean, alpha, b_ch, 1.0 - alpha, 0)
+
+    # Crisp luminance edge enhancement
+    l_sharp = cv2.addWeighted(l_ch, 1.22, cv2.GaussianBlur(l_ch, (0, 0), 1.0), -0.22, 0)
+    crisp_rgb_u8 = cv2.cvtColor(cv2.merge([l_sharp, a_clean, b_clean]), cv2.COLOR_LAB2RGB)
+    crisp_srgb = crisp_rgb_u8.astype(np.float32) / 255.0
+    out_lin = np.where(crisp_srgb <= 0.04045, crisp_srgb / 12.92, np.power((crisp_srgb + 0.055) / 1.055, 2.4))
+
+    boost = float(exposure_boost)
+    if abs(boost - 1.0) > 1e-6:
+        lum = 0.2126 * out_lin[..., 0] + 0.7152 * out_lin[..., 1] + 0.0722 * out_lin[..., 2]
+        lum_safe = np.maximum(lum[..., None], 1e-6)
+        boosted_lum = (lum * boost) / (1.0 + 0.65 * lum * boost)
+        out_lin = (out_lin / lum_safe) * boosted_lum[..., None]
+
+    return np.clip(out_lin, 0.0, 1.0)
+
+
+def burst_low_light_fusion(
+    frames: list[np.ndarray] | np.ndarray,
+    gain: float = 12.0,
+    read_noise_sigma: float = 0.0020,
+    chroma_preserve: float = 0.95,
+    exposure_boost: float = 1.0,
+    max_shift_px: float = 8.0,
+) -> np.ndarray:
+    """Align and radiometrically fuse a burst of N photon-starved linear frames."""
+    stack = np.asarray(frames, dtype=np.float32)
+    if stack.ndim != 4 or stack.shape[0] < 1:
+        raise ValueError("frames must have shape (N, H, W, 3) with N >= 1")
+    n_frames, h, w, _ = stack.shape
+    if n_frames == 1:
+        return recover_photon_starved_color(
+            stack[0], gain=gain, read_noise_sigma=read_noise_sigma,
+            chroma_preserve=chroma_preserve, exposure_boost=exposure_boost
+        )
+
+    g = float(gain)
+    hann = cv2.createHanningWindow((w, h), cv2.CV_32F)
+    ref_lum = cv2.GaussianBlur(np.mean(stack[0], axis=-1) * g, (9, 9), 2.0)
+    aligned = [stack[0]]
+    for i in range(1, n_frames):
+        cur_lum = cv2.GaussianBlur(np.mean(stack[i], axis=-1) * g, (9, 9), 2.0)
+        (dx, dy), resp = cv2.phaseCorrelate(ref_lum, cur_lum, hann)
+        if resp > 0.35 and abs(dx) <= max_shift_px and abs(dy) <= max_shift_px:
+            M = np.array([[1.0, 0.0, -dx], [0.0, 1.0, -dy]], dtype=np.float32)
+            aligned.append(cv2.warpAffine(stack[i], M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT101))
+        else:
+            aligned.append(stack[i])
+
+    fused_raw = np.mean(np.stack(aligned, axis=0), axis=0)
+    return recover_photon_starved_color(
+        fused_raw,
+        gain=gain,
+        read_noise_sigma=float(read_noise_sigma) / np.sqrt(float(n_frames)),
+        chroma_preserve=chroma_preserve,
+        exposure_boost=exposure_boost,
+    )
