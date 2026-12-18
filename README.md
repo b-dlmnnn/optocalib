@@ -29,6 +29,9 @@ Evaluated on **Apple Silicon (Python / NumPy + Numba)** across an **`864 × 486`
 
 ---
 
+
+> **Full Multi-Image Validation & Ablation Audit:** See [`EVIDENCE.md`](EVIDENCE.md) for 100-image 95% confidence interval curves across `4x / 12x / 32x` gain regimes, dark-vs-bright `ΔE00` error decomposition, and `N=50` latency percentiles.
+
 ## Core Capabilities
 
 * **Photon-Starved Low-Light Recovery (`low_light.py`):** Applies generalized Anscombe variance stabilization to separate Poisson shot noise and Gaussian read noise in linear RAW space, followed by chromaticity-preserving luminance recovery to prevent color washout in dark scenes.
