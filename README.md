@@ -12,7 +12,8 @@
 
 
 ![OptoCalib Live Napari Demo](assets/optocalib_demo.gif)
-*Figure 1: Live interactive napari plugin demo showing deterministic radiometric recovery (`1 mLux Temporal Night-Vision`, `16-bit Linear`, `8-frame` uncalibrated sensor stack) with real-time optical parameter controls and C++17 edge kernel export.*
+*Figure 1: Deterministic radiometric recovery and noise-aware low-light restoration running in napari (16-bit linear input, 8-frame burst, CPU median latency 119.6 ms).*
+
 
 ---
 
@@ -20,13 +21,13 @@
 
 Evaluated on **Apple Silicon (Python / NumPy + Numba)** across an **`864 × 486`** linear radiance frame degraded with simulated Poisson shot noise and Gaussian read noise (`sigma = 0.0020`, `40x` extreme low-light radiometric gain; reproducible via `python examples/make_demo_figure.py`):
 
-| Method | Signal Fidelity (PSNR) | Color Error (Mean CIEDE2000 `ΔE00`) | Median Latency (CPU) | Notes |
 
-| :--- | :--- | :--- | :--- | :--- |
-| **Naive Gain (`40x` Linear)** | `15.72 dB` | `21.84` | `< 1 ms` | Amplifies shot & read noise unchecked |
-| **OptoCalib Single-Frame (`low_light.py`)** | **`22.61 dB`** (`+6.89 dB`) | **`9.04`** (`-12.80`) | **`85.4 ms`** | Single-shot VST + LAB chroma cleanup; C++17 exportable |
-| **OptoCalib 8-Frame Burst (`burst_low_light_fusion`)** | **`24.16 dB`** (`+8.44 dB`) | **`6.15`** (`-15.69`) | `~119.6 ms` | Sub-pixel phase-aligned photon fusion for UAV/night vision |
-| **OptoCalib 8-Frame Burst (`burst_low_light_fusion`)** | **`24.16 dB`** (`+8.44 dB`) | **`6.15`** (`-15.69`) | `~119.6 ms` | Sub-pixel phase-aligned photon fusion for UAV/night vision |
+| Method | PSNR (dB) | Mean ΔE00 | Median Latency (CPU) | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| Naive gain (40×, linear) | 15.72 | 21.84 | < 1 ms | Amplifies shot and read noise |
+| OptoCalib single-frame | 22.61 (+6.89) | 9.04 (-12.80) | 85.4 ms | Anscombe + LAB chroma denoising |
+| OptoCalib 8-frame burst | 24.16 (+8.44) | 6.15 (-15.69) | 119.6 ms | Multi-frame temporal burst fusion |
+
 
 ---
 
