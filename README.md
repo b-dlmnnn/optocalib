@@ -10,7 +10,6 @@
 **Physics-Based Optical Calibration, Photon-Starved Low-Light Recovery & Radiometric Colorimetry Library** for Python and C++17.
 
 
-> **Disclaimer:** Research and engineering library for sensor radiometric calibration and low-light restoration. Synthetic photon-starved benchmarks use controlled Poisson-Gaussian noise models applied to Public Domain imagery (NASA Archive via `scikit-image`) rather than certified raw automotive ISP hardware. Benchmarks apply an inverse-sRGB linearization approximation (IEC 61966-2-1 / Brooks et al., CVPR 2019) prior to Poisson-Gaussian noise injection.
 
 ![OptoCalib Live Napari Demo](assets/optocalib_demo.gif)
 *Figure 1: Live interactive napari plugin demo showing deterministic radiometric recovery (`1 mLux Temporal Night-Vision`, `16-bit Linear`, `8-frame` uncalibrated sensor stack) with real-time optical parameter controls and C++17 edge kernel export.*
